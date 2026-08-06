@@ -740,16 +740,27 @@ em { font-style: normal; color: var(--blue); }
 .bento-item h3 { font-size: 1.1875rem; font-weight: 600; color: var(--black); margin-bottom: 10px; }
 .bento-item p { font-size: .9375rem; color: var(--gray); line-height: 1.75; }
 
-.bento-mark {
+/* Isotipo watermark on cards */
+.bento-item::before,
+.service-card::before {
+  content: '';
   position: absolute;
   right: -30px; bottom: -30px;
-  width: 150px;
+  width: 150px; height: 130px;
+  background: url('assets/iso-blue.png') no-repeat right bottom / contain;
   opacity: .05;
   pointer-events: none;
   transition: transform .6s var(--ease), opacity .6s var(--ease);
 }
 
-.bento-item:hover .bento-mark { transform: scale(1.12) rotate(-6deg); opacity: .09; }
+.service-card::before { background-image: url('assets/iso-white.png'); opacity: .04; }
+
+.bento-item > *,
+.service-card > * { position: relative; z-index: 1; }
+
+.bento-item:hover::before,
+.service-card:hover::before { transform: scale(1.12) rotate(-6deg); opacity: .09; }
+.service-card:hover::before { opacity: .07; }
 
 /* ============================================
    CTA
