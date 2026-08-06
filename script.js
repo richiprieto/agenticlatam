@@ -142,19 +142,18 @@ if (fine && !reduceMotion) {
   });
 }
 
-/* ---------- Contact form ---------- */
+/* ---------- Contact form → WhatsApp ---------- */
+const WHATSAPP_NUMBER = '593987844178';
+
 document.getElementById('contactForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  const btn = e.target.querySelector('button[type="submit"]');
-  const label = btn.querySelector('span');
-  const original = label.textContent;
+  const { name, email, company, message } = e.target.elements;
 
-  label.textContent = 'Mensaje enviado';
-  btn.disabled = true;
+  const lines = ['Hola AGENTICLATAM, me gustaría conversar sobre Inteligencia Artificial.'];
+  if (name.value.trim()) lines.push(`Nombre: ${name.value.trim()}`);
+  if (company.value.trim()) lines.push(`Organización: ${company.value.trim()}`);
+  if (email.value.trim()) lines.push(`Correo: ${email.value.trim()}`);
+  if (message.value.trim()) lines.push(`Mensaje: \n${message.value.trim()}`);
 
-  setTimeout(() => {
-    label.textContent = original;
-    btn.disabled = false;
-    e.target.reset();
-  }, 3000);
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
 });
